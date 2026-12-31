@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#211015">
+  <title>Meet Me at Midnight</title>
+  <script src="gate-check.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body data-page="midnight">
+  <header class="site-header">
+    <a class="brand" href="home.html"><span class="brand-heart" aria-hidden="true">&hearts;</span><span>our little universe</span></a>
+    <nav class="page-nav" aria-label="Keepsake pages">
+      <a href="home.html"><span class="nav-number">01</span><span>Us</span></a>
+      <a href="memories.html"><span class="nav-number">02</span><span>Memories</span></a>
+      <a href="letter.html"><span class="nav-number">03</span><span>Letter</span></a>
+      <a href="midnight.html" aria-current="page"><span class="nav-number">04</span><span>Midnight</span></a>
+    </nav>
+  </header>
+
+  <main class="page-main midnight-page">
+    <div class="page-crumb"><span>OUR STORY</span><span class="crumb-heart" aria-hidden="true">&hearts;</span><span>CHAPTER 04</span></div>
+    <section class="midnight-intro">
+      <p class="section-kicker">One more second, one more year</p>
+      <h1 class="page-title">Same sky.<br><em>New wishes.</em></h1>
+      <p class="page-lede">Pick our moment. I'll be right here, counting down with you.</p>
+    </section>
+
+    <section class="midnight-clock" aria-label="Countdown to our moment">
+      <div class="clock-heading"><span class="clock-star" aria-hidden="true">✦</span><span id="countdownTitle">Until a new year with you</span><span class="clock-star" aria-hidden="true">✦</span></div>
+      <div class="countdown" aria-label="Time remaining" aria-live="off">
+        <div class="time-unit"><span class="time-value" id="days">000</span><span class="time-label">days</span></div>
+        <span class="time-colon" aria-hidden="true">:</span>
+        <div class="time-unit"><span class="time-value" id="hours">00</span><span class="time-label">hours</span></div>
+        <span class="time-colon" aria-hidden="true">:</span>
+        <div class="time-unit"><span class="time-value" id="minutes">00</span><span class="time-label">minutes</span></div>
+        <span class="time-colon" aria-hidden="true">:</span>
+        <div class="time-unit"><span class="time-value" id="seconds">00</span><span class="time-label">seconds</span></div>
+      </div>
+      <p class="clock-caption" id="countdownCaption">A fresh page, and my favorite person beside me.</p>
+      <label class="time-setting">Our moment, in your local time
+        <input id="momentTime" type="datetime-local" aria-label="Choose the countdown date and time">
+        <span class="timezone" id="timezoneLabel"></span>
+      </label>
+      <div class="wish-zone">
+        <div data-mascots></div>
+        <button class="button button-coral wish-button" id="wishButton" type="button">Make a wish together <span aria-hidden="true">&hearts;</span></button>
+      </div>
+    </section>
+
+    <nav class="page-turn" aria-label="Continue through the keepsake">
+      <a class="turn-link" href="letter.html"><span aria-hidden="true">&larr;</span><span><small>BACK TO</small>Your letter</span></a>
+      <span class="turn-dots" aria-hidden="true">&bull; &bull; &bull; &bull;</span>
+      <a class="turn-link turn-next" href="home.html"><span><small>ONE MORE TIME</small>Back to us</span><span aria-hidden="true">&hearts;</span></a>
+    </nav>
+  </main>
+
+  <footer class="site-footer"><span>Our little universe</span><span>04 / 04</span></footer>
+</body>
+</html>

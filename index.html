@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#211015">
+  <meta name="description" content="A little New Year's time capsule for two.">
+  <title>For My Favorite Person</title>
+  <meta http-equiv="refresh" content="0;url=home.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #211015;
+      --ink-soft: #301a21;
+      --paper: #f8f0e8;
+      --muted: #c7b6b4;
+      --rose: #ff7a83;
+      --rose-deep: #d84c60;
+      --gold: #e9d88f;
+      --line: rgba(248, 240, 232, .22);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    button, input, textarea { font: inherit; }
+    button { color: inherit; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+
+    .topbar {
+      position: absolute;
+      z-index: 3;
+      inset: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 22px clamp(20px, 5vw, 76px);
+      color: var(--paper);
+    }
+    .wordmark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .wordmark-mark { color: var(--rose); font-size: 18px; }
+    .topbar-link {
+      padding: 7px 0;
+      border: 0;
+      background: none;
+      color: var(--paper);
+      font-size: 12px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .topbar-link:hover { color: var(--gold); }
+
+    .opening {
+      position: relative;
+      display: flex;
+      min-height: min(770px, 88vh);
+      min-height: min(770px, 88svh);
+      align-items: flex-end;
+      overflow: hidden;
+      background: #4c2831;
+      isolation: isolate;
+    }
+    .hero-visual, .hero-shade { position: absolute; inset: 0; }
+    .hero-visual { z-index: -2; overflow: hidden; background: #4c2831; }
+    .hero-visual img, .hero-visual video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 43%;
+      filter: brightness(.57) saturate(.84);
+    }
+    .hero-shade {
+      z-index: -1;
+      background: rgba(30, 11, 18, .35);
+    }
+    .opening-content {
+      width: min(100%, 1440px);
+      margin: 0 auto;
+      padding: 150px clamp(24px, 8vw, 132px) 66px;
+      animation: settle-in .8s ease both;
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 23px;
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 30px; height: 1px; background: currentColor; content: ""; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 800px;
+      margin-bottom: 19px;
+      font-family: var(--serif);
+      font-size: clamp(52px, 8vw, 112px);
+      font-weight: 500;
+      line-height: .99;
+    }
+    h1 em { color: var(--rose); font-weight: 500; }
+    .opening-copy {
+      max-width: 460px;
+      margin-bottom: 31px;
+      color: rgba(255, 248, 240, .88);
+      font-family: var(--serif);
+      font-size: clamp(18px, 2vw, 23px);
+      line-height: 1.45;
+    }
+    .opening-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .button {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 19px;
+      border: 1px solid transparent;
+      border-radius: 2px;
+      background: var(--rose);
+      color: #271117;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .02em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); background: #ff9399; }
+    .button.secondary { border-color: rgba(255,255,255,.5); background: transparent; color: var(--paper); }
+    .button.secondary:hover { background: rgba(255,255,255,.12); }
+    .small-note { margin: 17px 0 0; color: rgba(255,248,240,.72); font-size: 11px; }
+
+    .section-wrap { width: min(100%, 1440px); margin: 0 auto; padding: 104px clamp(24px, 8vw, 132px); }
+    .section-kicker {
+      margin-bottom: 14px;
+      color: var(--rose);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+    .section-heading {
+      max-width: 720px;
+      margin-bottom: 17px;
+      font-family: var(--serif);
+      font-size: clamp(36px, 5vw, 63px);
+      font-weight: 500;
+      line-height: 1.08;
+    }
+    .section-intro { max-width: 540px; margin-bottom: 0; color: var(--muted); }
+
+    .countdown-band {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--ink-soft);
+    }
+    .countdown-inner {
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) auto;
+      align-items: center;
+      gap: 40px;
+    }
+    .countdown-title { margin: 0 0 5px; font-family: var(--serif); font-size: 32px; font-weight: 500; }
+    .countdown-caption { margin: 0; color: var(--muted); font-size: 12px; }
+    .timer-side { display: flex; align-items: center; gap: 25px; }
+    .timer {
+      display: flex;
+      gap: clamp(13px, 2vw, 28px);
+      font-variant-numeric: tabular-nums;
+    }
+    .time-unit { min-width: 50px; text-align: center; }
+    .time-value { display: block; color: var(--gold); font-family: var(--serif); font-size: 39px; line-height: 1; }
+    .time-label { display: block; margin-top: 8px; color: var(--muted); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
+    .time-setting { display: grid; gap: 6px; color: var(--muted); font-size: 10px; }
+    .time-setting input {
+      width: 196px;
+      min-height: 37px;
+      padding: 0 9px;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--ink);
+      color: var(--paper);
+      color-scheme: dark;
+      font-size: 11px;
+    }
+    .timezone { margin: 0; color: var(--muted); font-size: 10px; }
+
+    .memories { background: var(--paper); color: var(--ink); }
+    .memories .section-kicker { color: var(--rose-deep); }
+    .memories .section-intro { color: #68565a; }
+    .memory-heading-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 25px; margin-bottom: 35px; }
+    .memory-heading-row .section-heading { margin-bottom: 12px; }
+    .memory-heading-row .button { flex: 0 0 auto; background: var(--ink); color: var(--paper); }
+    .memory-heading-row .button:hover { background: #46232d; }
+    .gallery-drop {
+      min-height: 228px;
+      padding: 20px;
+      border: 1px dashed rgba(33,16,21,.32);
+      transition: background .2s ease, border-color .2s ease;
+    }
+    .gallery-drop.drag-over { border-color: var(--rose-deep); background: #f2dedb; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .memory-tile {
+      position: relative;
+      min-height: 210px;
+      overflow: hidden;
+      background: #dec8c2;
+    }
+    .memory-tile:first-child { grid-column: span 2; grid-row: span 2; min-height: 432px; }
+    .memory-tile img, .memory-tile video { display: block; width: 100%; height: 100%; min-height: inherit; object-fit: cover; }
+    .memory-tile video { background: #211015; }
+    .tile-tools {
+      position: absolute;
+      inset: auto 8px 8px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      opacity: 0;
+      transition: opacity .2s ease;
+    }
+    .memory-tile:hover .tile-tools, .memory-tile:focus-within .tile-tools { opacity: 1; }
+    .tile-button {
+      padding: 7px 9px;
+      border: 0;
+      border-radius: 2px;
+      background: rgba(33,16,21,.88);
+      color: white;
+      font-size: 10px;
+      cursor: pointer;
+    }
+    .tile-button:hover { background: var(--rose-deep); }
+    .gallery-empty {
+      display: grid;
+      min-height: 184px;
+      place-items: center;
+      padding: 24px;
+      color: #68565a;
+      text-align: center;
+    }
+    .gallery-empty p { max-width: 360px; margin: 0; font-family: var(--serif); font-size: 21px; }
+    .media-status { min-height: 19px; margin: 12px 0 0; color: #68565a; font-size: 11px; }
+    .media-status.error { color: #a3283b; }
+    .privacy-note { margin: 14px 0 0; color: #68565a; font-size: 10px; }
+
+    .letter-section { border-top: 1px solid var(--line); }
+    .letter-layout { display: grid; grid-template-columns: minmax(230px, .8fr) minmax(0, 1.2fr); gap: clamp(35px, 9vw, 130px); align-items: start; }
+    .letter-side { position: sticky; top: 28px; }
+    .letter-side .section-heading { font-size: clamp(38px, 4vw, 55px); }
+    .signature-mark { display: block; margin-top: 24px; color: var(--rose); font-family: var(--serif); font-size: 40px; font-style: italic; }
+    .letter-paper { padding: 4px 0 0; }
+    .address-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin-bottom: 24px; color: var(--muted); font-family: var(--serif); font-size: 20px; }
+    .name-input {
+      width: min(220px, 44vw);
+      padding: 2px 3px 5px;
+      border: 0;
+      border-bottom: 1px solid rgba(248,240,232,.34);
+      border-radius: 0;
+      background: transparent;
+      color: var(--paper);
+      font-family: var(--serif);
+      font-size: 20px;
+    }
+    .letter-text {
+      display: block;
+      width: 100%;
+      min-height: 288px;
+      padding: 0;
+      resize: vertical;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: var(--paper);
+      font-family: var(--serif);
+      font-size: 18px;
+      line-height: 1.85;
+    }
+    .letter-text:focus { outline: none; }
+    .letter-text::placeholder { color: var(--muted); }
+    .signature-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin-top: 21px; color: var(--muted); font-family: var(--serif); font-size: 19px; }
+    .letter-status { min-height: 18px; margin: 15px 0 0; color: var(--muted); font-size: 10px; }
+
+    .final-note {
+      padding: 70px 24px 82px;
+      border-top: 1px solid var(--line);
+      background: #351a23;
+      text-align: center;
+    }
+    .final-note p { max-width: 690px; margin: 0 auto; color: var(--gold); font-family: var(--serif); font-size: clamp(27px, 4vw, 43px); line-height: 1.25; }
+    .footer { display: flex; justify-content: space-between; gap: 20px; padding: 20px clamp(24px, 8vw, 132px); color: var(--muted); font-size: 10px; }
+    .wish-spark {
+      position: fixed;
+      z-index: 9;
+      width: 8px;
+      height: 8px;
+      pointer-events: none;
+      animation: sparkle 950ms ease-out forwards;
+    }
+    .wish-button { margin-top: 25px; border: 1px solid rgba(233,216,143,.6); background: transparent; color: var(--gold); }
+    .wish-button:hover { background: rgba(233,216,143,.1); }
+    #filePicker { display: none; }
+
+    @keyframes settle-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes sparkle { 0% { opacity: 1; transform: translate(0,0) scale(.8) rotate(0); } 100% { opacity: 0; transform: translate(var(--dx),var(--dy)) scale(0) rotate(150deg); } }
+    @media (max-width: 850px) {
+      .countdown-inner { grid-template-columns: 1fr; gap: 24px; }
+      .timer-side { justify-content: space-between; flex-wrap: wrap; }
+      .letter-layout { grid-template-columns: 1fr; gap: 32px; }
+      .letter-side { position: static; }
+    }
+    @media (max-width: 600px) {
+      .topbar { padding-top: 17px; }
+      .opening { min-height: 690px; min-height: 82svh; }
+      .opening-content { padding: 135px 24px 46px; }
+      h1 { font-size: clamp(54px, 15vw, 78px); }
+      .section-wrap { padding-top: 74px; padding-bottom: 74px; }
+      .memory-heading-row { align-items: flex-start; flex-direction: column; }
+      .gallery-drop { padding: 9px; }
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .memory-tile { min-height: 150px; }
+      .memory-tile:first-child { min-height: 308px; }
+      .tile-tools { opacity: 1; inset: auto 5px 5px; }
+      .tile-button { padding: 6px; font-size: 9px; }
+      .timer-side { align-items: flex-start; flex-direction: column; }
+      .timer { width: 100%; justify-content: space-between; }
+      .time-unit { min-width: 43px; }
+      .time-value { font-size: 34px; }
+      .time-setting input { width: min(260px, 82vw); }
+      .footer { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+    @media print {
+      :root { color-scheme: light; }
+      body, .memories { background: white; color: #211015; }
+      .topbar, .opening-actions, .small-note, .countdown-band, .memory-heading-row .button, .tile-tools, .gallery-drop, .privacy-note, .letter-status, .wish-button, .footer { display: none !important; }
+      .opening { min-height: 400px; print-color-adjust: exact; }
+      .section-wrap { padding: 40px 20px; }
+      .letter-text, .name-input { color: #211015; }
+      .letter-section { border: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="#top" aria-label="Back to the beginning"><span class="wordmark-mark" aria-hidden="true">&hearts;</span> A little time capsule</a>
+    <a class="topbar-link" href="#letter">Your letter <span aria-hidden="true">&darr;</span></a>
+  </header>
+
+  <main id="top">
+    <section class="opening" aria-labelledby="mainTitle">
+      <div class="hero-visual" id="heroVisual" aria-label="A photo for your New Year's keepsake">
+        <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=2200&q=88" alt="A couple sharing a quiet moment" fetchpriority="high">
+      </div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="opening-content">
+        <p class="eyebrow" id="dateEyebrow">New Year's Eve · 2026</p>
+        <h1 id="mainTitle">The best part of<br>every year is <em>you.</em></h1>
+        <p class="opening-copy">One more year of little moments, big laughs, and choosing each other. I can't wait for all the days still to come.</p>
+        <div class="opening-actions">
+          <button class="button" type="button" data-open-picker>Add our photos &amp; videos <span aria-hidden="true">+</span></button>
+          <a class="button secondary" href="#letter">Read your letter <span aria-hidden="true">&darr;</span></a>
+        </div>
+        <p class="small-note">Made just for us. Our memories stay on this device.</p>
+      </div>
+    </section>
+
+    <section class="countdown-band" aria-label="Countdown to our chosen moment">
+      <div class="section-wrap countdown-inner">
+        <div>
+          <p class="section-kicker">A moment worth staying up for</p>
+          <h2 class="countdown-title" id="countdownTitle">Until a new year with you</h2>
+          <p class="countdown-caption" id="countdownCaption">A fresh page, and my favorite person beside me.</p>
+        </div>
+        <div class="timer-side">
+          <div class="timer" aria-live="off" aria-label="Time remaining">
+            <div class="time-unit"><span class="time-value" id="days">000</span><span class="time-label">Days</span></div>
+            <div class="time-unit"><span class="time-value" id="hours">00</span><span class="time-label">Hours</span></div>
+            <div class="time-unit"><span class="time-value" id="minutes">00</span><span class="time-label">Minutes</span></div>
+            <div class="time-unit"><span class="time-value" id="seconds">00</span><span class="time-label">Seconds</span></div>
+          </div>
+          <label class="time-setting">Set our moment
+            <input id="momentTime" type="datetime-local" aria-label="Choose the countdown date and time">
+            <span class="timezone" id="timezoneLabel"></span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="memories" id="memories">
+      <div class="section-wrap">
+        <div class="memory-heading-row">
+          <div>
+            <p class="section-kicker">The year, in little moments</p>
+            <h2 class="section-heading">My favorite place<br>is next to you.</h2>
+            <p class="section-intro">All the ordinary days that turned out to be everything. Add the photos and videos you want to remember.</p>
+          </div>
+          <button class="button" type="button" data-open-picker>Add memories <span aria-hidden="true">+</span></button>
+        </div>
+        <div class="gallery-drop" id="galleryDrop" aria-label="Photo and video memories">
+          <div class="gallery-grid" id="galleryGrid"></div>
+          <div class="gallery-empty" id="galleryEmpty"><p>Our story looks good from here.<br>Let's fill it with the moments only we know.</p></div>
+        </div>
+        <p class="media-status" id="mediaStatus" role="status"></p>
+        <p class="privacy-note">Photos and videos are saved privately in this browser, never uploaded.</p>
+      </div>
+    </section>
+
+    <section class="letter-section" id="letter">
+      <div class="section-wrap letter-layout">
+        <div class="letter-side">
+          <p class="section-kicker">A note for midnight</p>
+          <h2 class="section-heading">For every version of you I get to meet.</h2>
+          <p class="section-intro">The words are yours to change. Keep the ones that feel like you, and make the rest your own.</p>
+          <span class="signature-mark" aria-hidden="true">with love</span>
+        </div>
+        <div class="letter-paper">
+          <div class="address-line">
+            <span>To</span><input class="name-input" id="recipientName" type="text" maxlength="48" placeholder="my favorite person" aria-label="Her name">
+          </div>
+          <textarea class="letter-text" id="letterText" maxlength="2200" aria-label="Your New Year's letter">My love,
+
+If I could keep one thing from this year, it would be the feeling of being with you. The laughing-until-it-hurts moments, the quiet ones, and all the little things that are ours.
+
+Thank you for making my days softer, brighter, and more fun just by being in them. I hope the new year brings us more slow mornings, silly stories, new places, and a thousand reasons to be grateful we found each other.
+
+Whatever this next year holds, I want to meet it with you. Here's to us, and to all the good still on its way.
+
+Happy New Year. I love you.</textarea>
+          <div class="signature-line"><span>Always yours,</span><input class="name-input" id="senderName" type="text" maxlength="48" placeholder="your name" aria-label="Your name"></div>
+          <p class="letter-status" id="letterStatus" aria-live="polite">Your edits save in this browser.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-note">
+      <p>Here's to another year of finding our way back to each other.</p>
+      <button class="button wish-button" id="wishButton" type="button">Make a wish together <span aria-hidden="true">&hearts;</span></button>
+    </section>
+  </main>
+  <footer class="footer"><span>A little time capsule, made with love.</span><span>Just for the two of us · <span id="footerYear">2027</span></span></footer>
+
+  <input id="filePicker" type="file" accept="image/*,video/*" multiple aria-label="Choose photos and videos">
+
+  <script>
+    (() => {
+      const DB_NAME = "midnight-keepsake";
+      const STORE_NAME = "moments";
+      const SETTINGS_KEY = "midnight-keepsake-settings";
+      const DEFAULT_HERO = "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=2200&q=88";
+      const picker = document.getElementById("filePicker");
+      const gallery = document.getElementById("galleryGrid");
+      const emptyState = document.getElementById("galleryEmpty");
+      const status = document.getElementById("mediaStatus");
+      const hero = document.getElementById("heroVisual");
+      let database;
+      let galleryUrls = [];
+      let heroUrl = "";
+      let moments = [];
+      let settings = { coverId: "" };
+
+      function openDatabase() {
+        return new Promise((resolve, reject) => {
+          const request = indexedDB.open(DB_NAME, 1);
+          request.onupgradeneeded = () => request.result.createObjectStore(STORE_NAME, { keyPath: "id" });
+          request.onsuccess = () => resolve(request.result);
+          request.onerror = () => reject(request.error);
+        });
+      }
+
+      function readMoments() {
+        return new Promise((resolve, reject) => {
+          const request = database.transaction(STORE_NAME, "readonly").objectStore(STORE_NAME).getAll();
+          request.onsuccess = () => resolve(request.result.sort((a, b) => a.addedAt - b.addedAt));
+          request.onerror = () => reject(request.error);
+        });
+      }
+
+      function saveMoment(moment) {
+        return new Promise((resolve, reject) => {
+          const transaction = database.transaction(STORE_NAME, "readwrite");
+          transaction.objectStore(STORE_NAME).put(moment);
+          transaction.oncomplete = resolve;
+          transaction.onerror = () => reject(transaction.error);
+        });
+      }
+
+      function deleteMoment(id) {
+        return new Promise((resolve, reject) => {
+          const transaction = database.transaction(STORE_NAME, "readwrite");
+          transaction.objectStore(STORE_NAME).delete(id);
+          transaction.oncomplete = resolve;
+          transaction.onerror = () => reject(transaction.error);
+        });
+      }
+
+      function readSettings() {
+        try { return JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}"); }
+        catch { return {}; }
+      }
+
+      function saveSettings() {
+        try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); }
+        catch { /* The keepsake remains usable when browser storage is unavailable. */ }
+      }
+
+      function showStatus(message, isError = false) {
+        status.textContent = message;
+        status.classList.toggle("error", isError);
+      }
+
+      function makePreview(moment, isHero = false) {
+        const url = URL.createObjectURL(moment.blob);
+        if (isHero) heroUrl = url;
+        else galleryUrls.push(url);
+        const media = moment.type.startsWith("video/") ? document.createElement("video") : document.createElement("img");
+        media.src = url;
+        if (media.tagName === "VIDEO") {
+          media.controls = true;
+          media.preload = "metadata";
+          media.playsInline = true;
+        } else {
+          media.alt = moment.name;
+          media.loading = "lazy";
+        }
+        return media;
+      }
+
+      function renderHero() {
+        const moment = moments.find(item => item.id === settings.coverId) || moments[0];
+        if (heroUrl) URL.revokeObjectURL(heroUrl);
+        heroUrl = "";
+        hero.replaceChildren();
+        if (!moment) {
+          const image = document.createElement("img");
+          image.src = DEFAULT_HERO;
+          image.alt = "A couple sharing a quiet moment";
+          hero.append(image);
+          return;
+        }
+        const preview = makePreview(moment, true);
+        if (preview.tagName === "VIDEO") {
+          preview.muted = true;
+          preview.loop = true;
+          preview.autoplay = true;
+          preview.removeAttribute("controls");
+          preview.setAttribute("aria-label", moment.name);
+        }
+        hero.append(preview);
+      }
+
+      function renderGallery() {
+        gallery.replaceChildren();
+        galleryUrls.forEach(url => URL.revokeObjectURL(url));
+        galleryUrls = [];
+        emptyState.hidden = moments.length > 0;
+        moments.forEach(moment => {
+          const tile = document.createElement("article");
+          tile.className = "memory-tile";
+          tile.append(makePreview(moment));
+          const tools = document.createElement("div");
+          tools.className = "tile-tools";
+          const coverButton = document.createElement("button");
+          coverButton.type = "button";
+          coverButton.className = "tile-button";
+          coverButton.textContent = settings.coverId === moment.id ? "Cover photo" : "Make cover";
+          coverButton.setAttribute("aria-label", `Make ${moment.name} the cover photo`);
+          coverButton.addEventListener("click", () => {
+            settings.coverId = moment.id;
+            saveSettings();
+            renderGallery();
+          });
+          const removeButton = document.createElement("button");
+          removeButton.type = "button";
+          removeButton.className = "tile-button";
+          removeButton.textContent = "Remove";
+          removeButton.setAttribute("aria-label", `Remove ${moment.name}`);
+          removeButton.addEventListener("click", async () => {
+            await deleteMoment(moment.id);
+            moments = await readMoments();
+            if (!moments.some(item => item.id === settings.coverId)) settings.coverId = moments[0]?.id || "";
+            saveSettings();
+            renderGallery();
+            showStatus(`${moments.length} ${moments.length === 1 ? "memory" : "memories"} saved on this device.`);
+          });
+          tools.append(coverButton, removeButton);
+          tile.append(tools);
+          gallery.append(tile);
+        });
+        renderHero();
+      }
+
+      async function addFiles(files) {
+        const accepted = Array.from(files).filter(file => file.type.startsWith("image/") || file.type.startsWith("video/"));
+        if (!accepted.length) {
+          showStatus("Choose image or video files to add.", true);
+          return;
+        }
+        try {
+          const first = moments.length === 0;
+          for (const [index, file] of accepted.entries()) {
+            const id = crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${index}-${Math.random()}`;
+            const moment = { id, name: file.name, type: file.type, blob: file, addedAt: Date.now() + index };
+            await saveMoment(moment);
+            moments.push(moment);
+          }
+          if (first) settings.coverId = moments[0].id;
+          saveSettings();
+          renderGallery();
+          showStatus(`${accepted.length} ${accepted.length === 1 ? "memory" : "memories"} added. Saved on this device.`);
+        } catch {
+          showStatus("This browser couldn't save those files. Try a smaller selection or another browser.", true);
+        }
+        picker.value = "";
+      }
+
+      document.querySelectorAll("[data-open-picker]").forEach(button => button.addEventListener("click", () => picker.click()));
+      picker.addEventListener("change", event => addFiles(event.target.files));
+
+      const dropZone = document.getElementById("galleryDrop");
+      dropZone.addEventListener("dragover", event => {
+        event.preventDefault();
+        dropZone.classList.add("drag-over");
+      });
+      dropZone.addEventListener("dragleave", event => {
+        if (!dropZone.contains(event.relatedTarget)) dropZone.classList.remove("drag-over");
+      });
+      dropZone.addEventListener("drop", event => {
+        event.preventDefault();
+        dropZone.classList.remove("drag-over");
+        addFiles(event.dataTransfer.files);
+      });
+
+      const defaultDate = new Date(new Date().getFullYear() + 1, 0, 1, 0, 0);
+      const localDateValue = date => new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+      const momentInput = document.getElementById("momentTime");
+      const savedSettings = readSettings();
+      settings = { ...settings, ...savedSettings };
+      momentInput.value = savedSettings.momentTime || localDateValue(defaultDate);
+      document.getElementById("timezoneLabel").textContent = Intl.DateTimeFormat().resolvedOptions().timeZone || "Your local time";
+      momentInput.addEventListener("change", () => {
+        settings.momentTime = momentInput.value;
+        saveSettings();
+        updateCountdown();
+      });
+
+      function updateCountdown() {
+        const target = new Date(momentInput.value).getTime();
+        const remaining = Math.max(0, target - Date.now());
+        const days = Math.floor(remaining / 86400000);
+        const hours = Math.floor((remaining % 86400000) / 3600000);
+        const minutes = Math.floor((remaining % 3600000) / 60000);
+        const seconds = Math.floor((remaining % 60000) / 1000);
+        document.getElementById("days").textContent = String(days).padStart(3, "0");
+        document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+        document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+        document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+        if (target && target <= Date.now()) {
+          document.getElementById("countdownTitle").textContent = "A new year, with you";
+          document.getElementById("countdownCaption").textContent = "The moment is here. Make a wish together.";
+        }
+      }
+      updateCountdown();
+      window.setInterval(updateCountdown, 1000);
+
+      const fields = {
+        recipientName: document.getElementById("recipientName"),
+        senderName: document.getElementById("senderName"),
+        letterText: document.getElementById("letterText")
+      };
+      for (const [key, field] of Object.entries(fields)) {
+        if (typeof savedSettings[key] === "string") field.value = savedSettings[key];
+        field.addEventListener("input", () => {
+          settings[key] = field.value;
+          saveSettings();
+          document.getElementById("letterStatus").textContent = "Saved just now.";
+        });
+      }
+      if (savedSettings.momentTime) settings.momentTime = savedSettings.momentTime;
+
+      document.getElementById("wishButton").addEventListener("click", event => {
+        const colors = ["#ff7a83", "#e9d88f", "#f8f0e8", "#aab7a4"];
+        const rect = event.currentTarget.getBoundingClientRect();
+        for (let index = 0; index < 24; index += 1) {
+          const spark = document.createElement("span");
+          spark.className = "wish-spark";
+          spark.style.left = `${rect.left + rect.width / 2}px`;
+          spark.style.top = `${rect.top + rect.height / 2}px`;
+          spark.style.background = colors[index % colors.length];
+          spark.style.setProperty("--dx", `${Math.random() * 260 - 130}px`);
+          spark.style.setProperty("--dy", `${Math.random() * -210 - 30}px`);
+          document.body.append(spark);
+          window.setTimeout(() => spark.remove(), 1000);
+        }
+        event.currentTarget.textContent = "Here's to us. Happy New Year!";
+      });
+
+      const nowYear = new Date().getFullYear();
+      document.getElementById("dateEyebrow").textContent = `New Year's Eve · ${nowYear}`;
+      document.getElementById("footerYear").textContent = String(nowYear + 1);
+      document.title = "For My Favorite Person · A New Year's Letter";
+
+      openDatabase().then(async opened => {
+        database = opened;
+        moments = await readMoments();
+        if (!moments.some(item => item.id === settings.coverId)) settings.coverId = moments[0]?.id || "";
+        renderGallery();
+        if (moments.length) showStatus(`${moments.length} ${moments.length === 1 ? "memory" : "memories"} saved on this device.`);
+      }).catch(() => {
+        showStatus("Local photo storage isn't available in this browser. Try opening this page in Chrome or Edge.", true);
+      });
+    })();
+  </script>
+</body>
+</html>

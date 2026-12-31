@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#211015">
+  <title>Get the Surprise Ready</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body data-page="prepare">
+  <header class="site-header">
+    <a class="brand" href="home.html"><span class="brand-heart" aria-hidden="true">&hearts;</span><span>creator's desk</span></a>
+    <a class="quiet-link" href="home.html">Preview the locked page <span aria-hidden="true">&rarr;</span></a>
+  </header>
+
+  <main class="page-main prepare-main">
+    <div class="page-crumb"><span>PRIVATE PREPARATION</span><span class="crumb-heart" aria-hidden="true">&hearts;</span><span>NOT LINKED IN THE SURPRISE</span></div>
+    <section class="prepare-intro">
+      <p class="section-kicker">Your surprise, behind the curtain</p>
+      <h1 class="page-title">Get the little<br><em>details ready.</em></h1>
+      <p class="page-lede">Add your photos, videos, and letter here. Visitor pages stay locked and show no memories until your chosen moment.</p>
+    </section>
+
+    <section class="prepare-card" aria-label="Prepare your New Year's surprise">
+      <label class="prepare-field">Unlock date and time <span id="timezoneLabel" class="timezone"></span>
+        <input id="momentTime" type="datetime-local" aria-label="Choose when the surprise opens">
+      </label>
+      <div class="prepare-names">
+        <label class="prepare-field">Her name<input id="recipientName" type="text" maxlength="48" placeholder="my favorite person"></label>
+        <label class="prepare-field">Your name<input id="senderName" type="text" maxlength="48" placeholder="your name"></label>
+      </div>
+      <label class="prepare-field">Your letter
+        <textarea id="letterText" maxlength="2200" aria-label="Your New Year's letter">My love,
+
+If I could keep one thing from this year, it would be the feeling of being with you. The laughing-until-it-hurts moments, the quiet ones, and all the little things that are ours.
+
+Thank you for making my days softer, brighter, and more fun just by being in them. I hope the new year brings us more slow mornings, silly stories, new places, and a thousand reasons to be grateful we found each other.
+
+Whatever this next year holds, I want to meet it with you. Here's to us, and to all the good still on its way.
+
+Happy New Year. I love you.</textarea>
+      </label>
+      <div class="prepare-field">
+        <span>Add your photos and videos</span>
+        <div class="prepare-upload">
+          <button class="button button-coral" type="button" data-open-picker>Choose memories <span aria-hidden="true">+</span></button>
+          <p class="prepare-count" id="mediaCount">Checking saved memories...</p>
+        </div>
+        <input id="filePicker" type="file" accept="image/*,video/*" multiple aria-label="Choose photos and videos">
+        <p class="prepare-help">They are tucked away in this browser and won't show up on the visitor pages before unlock.</p>
+        <p class="prepare-status" id="mediaStatus" role="status"></p>
+      </div>
+      <div class="prepare-actions">
+        <button class="prepare-clear" id="clearMediaButton" type="button">Remove all saved media</button>
+        <a class="button button-ink" href="home.html">Check the locked view <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><span>Your preparation stays in this browser</span><span>Visitor pages unlock at the time above</span></footer>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#211015">
+  <title>A Note for You</title>
+  <script src="gate-check.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body data-page="letter">
+  <header class="site-header">
+    <a class="brand" href="home.html"><span class="brand-heart" aria-hidden="true">&hearts;</span><span>our little universe</span></a>
+    <nav class="page-nav" aria-label="Keepsake pages">
+      <a href="home.html"><span class="nav-number">01</span><span>Us</span></a>
+      <a href="memories.html"><span class="nav-number">02</span><span>Memories</span></a>
+      <a href="letter.html" aria-current="page"><span class="nav-number">03</span><span>Letter</span></a>
+      <a href="midnight.html"><span class="nav-number">04</span><span>Midnight</span></a>
+    </nav>
+  </header>
+
+  <main class="page-main letter-page">
+    <div class="page-crumb"><span>OUR STORY</span><span class="crumb-heart" aria-hidden="true">&hearts;</span><span>CHAPTER 03</span></div>
+    <section class="letter-intro">
+      <div>
+        <p class="section-kicker">A note for midnight</p>
+        <h1 class="page-title">For every version<br>of you I get to <em>meet.</em></h1>
+        <p class="page-lede">A few words from my heart to yours. Make them sound like us.</p>
+      </div>
+      <div class="character-note" data-mascots></div>
+    </section>
+
+    <section class="letter-sheet" aria-label="Your New Year's letter">
+      <div class="letter-address"><span>To</span><input class="name-input" id="recipientName" type="text" maxlength="48" placeholder="my favorite person" aria-label="Her name"></div>
+      <textarea class="letter-text" id="letterText" maxlength="2200" aria-label="Your New Year's letter">My love,
+
+If I could keep one thing from this year, it would be the feeling of being with you. The laughing-until-it-hurts moments, the quiet ones, and all the little things that are ours.
+
+Thank you for making my days softer, brighter, and more fun just by being in them. I hope the new year brings us more slow mornings, silly stories, new places, and a thousand reasons to be grateful we found each other.
+
+Whatever this next year holds, I want to meet it with you. Here's to us, and to all the good still on its way.
+
+Happy New Year. I love you.</textarea>
+      <div class="letter-signoff"><span>Always yours,</span><input class="name-input" id="senderName" type="text" maxlength="48" placeholder="your name" aria-label="Your name"></div>
+      <p class="letter-status" id="letterStatus" aria-live="polite">Your words save in this browser.</p>
+    </section>
+
+    <section class="prompt-row" aria-label="Writing prompts">
+      <span class="prompt-label">Need a little spark?</span>
+      <button type="button" class="prompt-button" data-prompt="My favorite little moment with you was...">My favorite moment</button>
+      <button type="button" class="prompt-button" data-prompt="One thing I hope we do together next year is...">A wish for us</button>
+      <button type="button" class="prompt-button" data-prompt="I feel most at home with you when...">When I feel at home</button>
+    </section>
+
+    <nav class="page-turn" aria-label="Continue through the keepsake">
+      <a class="turn-link" href="memories.html"><span aria-hidden="true">&larr;</span><span><small>BACK TO</small>Our little moments</span></a>
+      <span class="turn-dots" aria-hidden="true">&bull; &bull; &bull; &bull;</span>
+      <a class="turn-link turn-next" href="midnight.html"><span><small>NEXT PAGE</small>Meet me at midnight</span><span aria-hidden="true">&rarr;</span></a>
+    </nav>
+  </main>
+
+  <footer class="site-footer"><span>Our little universe</span><span>03 / 04</span></footer>
+</body>
+</html>

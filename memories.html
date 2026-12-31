@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#211015">
+  <title>Our Little Moments</title>
+  <script src="gate-check.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body data-page="memories">
+  <header class="site-header">
+    <a class="brand" href="home.html"><span class="brand-heart" aria-hidden="true">&hearts;</span><span>our little universe</span></a>
+    <nav class="page-nav" aria-label="Keepsake pages">
+      <a href="home.html"><span class="nav-number">01</span><span>Us</span></a>
+      <a href="memories.html" aria-current="page"><span class="nav-number">02</span><span>Memories</span></a>
+      <a href="letter.html"><span class="nav-number">03</span><span>Letter</span></a>
+      <a href="midnight.html"><span class="nav-number">04</span><span>Midnight</span></a>
+    </nav>
+  </header>
+
+  <main class="page-main">
+    <div class="page-crumb"><span>OUR STORY</span><span class="crumb-heart" aria-hidden="true">&hearts;</span><span>CHAPTER 02</span></div>
+    <section class="memories-intro">
+      <div>
+        <p class="section-kicker">The year, in little moments</p>
+        <h1 class="page-title">My favorite place<br>is <em>next to you.</em></h1>
+        <p class="page-lede">The ordinary days turned out to be everything. Let's keep a few close.</p>
+        <button class="button button-ink" type="button" data-open-picker>Add photos &amp; videos <span aria-hidden="true">+</span></button>
+      </div>
+      <div class="character-note" data-mascots></div>
+    </section>
+
+    <section class="memory-paper" aria-label="Our photo and video memories">
+      <div class="paper-heading"><span>OUR YEAR, TOGETHER</span><span id="mediaCount">0 tiny treasures</span></div>
+      <div class="gallery-drop" id="galleryDrop">
+        <div class="gallery-grid" id="galleryGrid"></div>
+        <div class="gallery-empty" id="galleryEmpty">
+          <span class="empty-stamp" aria-hidden="true">&hearts;</span>
+          <p>Every picture has a little piece of us in it.</p>
+          <button class="text-link" type="button" data-open-picker>Pick the moments you love <span aria-hidden="true">&rarr;</span></button>
+        </div>
+      </div>
+      <p class="media-status" id="mediaStatus" role="status"></p>
+      <p class="privacy-note">Saved only in this browser. Your photos and videos are never uploaded.</p>
+    </section>
+
+    <nav class="page-turn" aria-label="Continue through the keepsake">
+      <a class="turn-link" href="home.html"><span aria-hidden="true">&larr;</span><span><small>BACK TO</small>Our beginning</span></a>
+      <span class="turn-dots" aria-hidden="true">&bull; &bull; &bull; &bull;</span>
+      <a class="turn-link turn-next" href="letter.html"><span><small>NEXT PAGE</small>A note for you</span><span aria-hidden="true">&rarr;</span></a>
+    </nav>
+  </main>
+
+  <input id="filePicker" type="file" accept="image/*,video/*" multiple aria-label="Choose photos and videos">
+  <footer class="site-footer"><span>Our little universe</span><span>02 / 04</span></footer>
+</body>
+</html>
